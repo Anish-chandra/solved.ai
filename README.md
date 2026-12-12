@@ -1,353 +1,201 @@
-# ✨ solved.ai
+# solved.ai
 
-### Your AI-powered desktop workspace.
+**Your AI-powered productivity and problem-solving desktop assistant.**
 
-A desktop application built with Electron, React and TypeScript, bringing AI provider integration, intelligent capture, OCR and productivity workflows into one application.
+[![GitHub Repository](https://img.shields.io/badge/GitHub-solved.ai-black?logo=github)](https://github.com/Anish-chandra/solved.ai)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/Anish-chandra/solved.ai/releases/tag/v1.0.0)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows)](https://github.com/Anish-chandra/solved.ai)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<p align="center">
-  <a href="https://github.com/Anish-chandra/SolvedAI">
-    <img src="https://img.shields.io/badge/GitHub-SolvedAI-181717?style=for-the-badge&logo=github" alt="GitHub Repository">
-  </a>
-  <img src="https://img.shields.io/badge/Release-v1.0.0-blue?style=for-the-badge" alt="Version 1.0.0">
-  <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=windows" alt="Windows">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
-</p>
-
-<p align="center">
-  <b>One desktop application. AI integration. Intelligent capture. A focused workflow.</b>
-</p>
-
-<p align="center">
-  <a href="#-features">Features</a> •
-  <a href="#-screenshots">Screenshots</a> •
-  <a href="#-installation">Installation</a> •
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-roadmap">Roadmap</a> •
-  <a href="#-contributing">Contributing</a>
-</p>
+**solved.ai** is a desktop application designed to bring AI-powered assistance and productivity tools into one place. It combines a modern desktop interface with AI integration, screen capture, OCR, keyboard shortcuts, and local application services.
 
 ---
 
-## 📌 Table of Contents
+## Contents
 
-- [About](#-about)
+- [Overview](#-overview)
 - [Features](#-features)
 - [Screenshots](#-screenshots)
 - [Technology Stack](#-technology-stack)
 - [Architecture](#-architecture)
+- [Project Structure](#-project-structure)
 - [Installation](#-installation)
 - [Development](#-development)
-- [Testing](#-testing)
-- [Project Structure](#-project-structure)
 - [Roadmap](#-roadmap)
 - [Contributing](#-contributing)
 - [Security](#-security)
 - [License](#-license)
-- [Contact](#-contact)
 
-## 🚀 About
+## 🚀 Overview
 
-**solved.ai** is a desktop AI application designed to bring AI-powered workflows into a dedicated desktop environment.
+The goal of **solved.ai** is to make AI assistance more accessible through a dedicated desktop experience.
 
-The project combines an Electron desktop runtime with a React-based interface and dedicated backend modules for AI provider integration, request routing, screen capture, OCR processing, keyboard shortcuts and application data management.
-
-The goal is to create a focused desktop experience that makes working with AI more accessible and convenient.
+Instead of switching between multiple tools, users can work with an application that brings together AI-related functionality, screen interaction capabilities, and productivity-focused features.
 
 ## ✨ Features
 
-<details open>
-<summary><b>🤖 AI Integration</b></summary>
+<details>
+<summary><strong>🤖 AI Integration</strong></summary>
 
-- AI provider integration architecture.
-- Centralized AI request routing.
-- Dedicated provider and router modules.
-- Structured provider handling and response management.
-
-</details>
-
-<details open>
-<summary><b>📸 Intelligent Capture</b></summary>
-
-- Dedicated capture workflow.
-- Capture renderer and preload modules.
-- Capture utility functions.
-- OCR processing service.
-- Separate capture interface.
+- AI provider and routing modules.
+- Centralized AI-related application functionality.
+- Extensible architecture for AI capabilities.
 
 </details>
 
 <details>
-<summary><b>⌨️ Desktop Productivity</b></summary>
+<summary><strong>📸 Screen Capture and OCR</strong></summary>
+
+- Screen capture functionality.
+- OCR-related processing modules.
+- Foundation for screen-based workflows.
+
+</details>
+
+<details>
+<summary><strong>⌨️ Productivity and Shortcuts</strong></summary>
+
+- Keyboard shortcut registry.
+- Window management policies.
+- Desktop-focused interaction workflows.
+
+</details>
+
+<details>
+<summary><strong>⚙️ Application Architecture</strong></summary>
 
 - Electron desktop application.
-- Keyboard shortcut registry.
-- Dedicated window management policies.
-- Preload-based communication architecture.
-- Persistent application data management.
+- React-based user interface.
+- Dedicated storage and application service modules.
 
 </details>
 
-<details>
-<summary><b>🧪 Testing and Reliability</b></summary>
+## 🖼️ Screenshots
 
-- Dedicated tests for AI providers.
-- AI router tests.
-- Capture utility tests.
-- OCR service tests.
-- Storage and window-policy tests.
-- Shortcut registry tests.
+<!-- Add your application screenshots here -->
 
-</details>
-
-## 🖥️ Screenshots
-
-Add actual application screenshots here to showcase the interface.
-
-<!-- Replace these placeholders with screenshots committed to your repository. -->
-
-<p align="center">
-  <i>Application screenshots coming soon.</i>
-</p>
-
-Suggested screenshots:
-
-| Screenshot | Description |
+| Main Interface | AI Assistant |
 |---|---|
-| Main Interface | Main application window |
-| AI Workspace | AI interaction experience |
-| Capture Interface | Screen capture workflow |
-| Settings | Application configuration |
+| Add screenshot here | Add screenshot here |
 
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Electron | Desktop application runtime |
+| Electron | Desktop application |
 | React | User interface |
-| TypeScript | Frontend development |
-| JavaScript | Electron backend modules |
-| Vite | Development and build tooling |
-| Node.js | Application runtime |
-| CSS | Interface styling |
+| JavaScript / TypeScript | Application development |
+| AI modules | AI integration and routing |
+| OCR | Text recognition workflows |
+| Git | Version control |
 
 ## 🏗️ Architecture
 
-solved.ai follows a modular desktop application architecture.
-
-```text
-solved.ai/
-│
-├── electron/
-│   ├── main.cjs
-│   ├── preload.cjs
-│   ├── ai-providers.cjs
-│   ├── ai-router.cjs
-│   ├── capture-preload.cjs
-│   ├── capture-renderer.js
-│   ├── capture-utils.cjs
-│   ├── capture.html
-│   ├── ocr-service.cjs
-│   ├── shortcut-registry.cjs
-│   ├── store.cjs
-│   └── window-policy.cjs
-│
-├── public/
-│
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── App.tsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.tsx
-│
-├── package.json
-├── package-lock.json
-├── electron-builder.json
-├── vite.config.ts
-├── tsconfig.json
-├── README.md
-└── LICENSE
-```
-
-### Application architecture overview
+The following diagram illustrates the high-level application structure.
 
 ```mermaid
 flowchart TD
-    A[solved.ai Desktop Application]
-    A --> B[React User Interface]
-    A --> C[Electron Main Process]
-    C --> D[AI Provider Integration]
-    C --> E[AI Request Router]
-    C --> F[Capture System]
-    F --> G[OCR Service]
-    C --> H[Shortcut Registry]
-    C --> I[Persistent Storage]
-    C --> J[Window Management]
+    A["User"] --> B["solved.ai Desktop App"]
+    B --> C["Electron Main Process"]
+    B --> D["React User Interface"]
+    C --> E["Application Services"]
+    C --> F["Window Management"]
+    C --> G["Shortcut Registry"]
+    D --> H["AI Integration"]
+    D --> I["Screen Capture"]
+    I --> J["OCR Processing"]
+    H --> K["AI Provider / Router"]
+    E --> L["Storage"]
 ```
+
+## 📁 Project Structure
+
+```text
+solved.ai/
+├── src/
+│   ├── components/
+│   ├── modules/
+│   │   ├── ai/
+│   │   ├── capture/
+│   │   ├── ocr/
+│   │   └── storage/
+│   └── ...
+├── public/
+├── package.json
+├── README.md
+└── ...
+```
+
+*The structure above is illustrative; refer to the repository for the actual directory layout.*
 
 ## 📥 Installation
 
-### Option 1: Download from GitHub
+### Download
 
-Visit the repository:
+1. Visit the [solved.ai Releases](https://github.com/Anish-chandra/solved.ai/releases) page.
+2. Download the latest Windows installer when available.
+3. Run the installer and follow the setup instructions.
 
-**[Anish-chandra/SolvedAI](https://github.com/Anish-chandra/SolvedAI)**
-
-Check the Releases section for available application installers.
-
-### Option 2: Run from source
-
-**Prerequisites**
-
-- Windows
-- Node.js
-- npm
-- Git
-
-**1. Clone the repository**
+### Run from Source
 
 ```bash
-git clone https://github.com/Anish-chandra/SolvedAI.git
-```
-
-**2. Open the project directory**
-
-```bash
-cd SolvedAI
-```
-
-**3. Install dependencies**
-
-```bash
+git clone https://github.com/Anish-chandra/solved.ai.git
+cd solved.ai
 npm install
 ```
 
-**4. Check available development commands**
-
-```bash
-npm run
-```
-
-Use the development script listed in `package.json` to start the application.
+Check `package.json` for the available start and build scripts.
 
 ## 💻 Development
 
-The application uses Electron and Vite.
-
-For development:
-
 1. Clone the repository.
 2. Install dependencies.
-3. Review the available npm scripts.
-4. Configure any required AI provider credentials using local environment configuration.
-5. Start the application using the configured development script.
+3. Configure any required environment variables using the provided example configuration.
+4. Run the development script listed in `package.json`.
 
-Never commit API keys, access tokens or private credentials.
-
-## 🧪 Testing
-
-The repository includes dedicated test files for important application modules.
-
-Test coverage areas include:
-
-- AI provider integration.
-- AI request routing.
-- Capture utilities.
-- Capture renderer.
-- OCR processing.
-- Electron main process.
-- Preload functionality.
-- Shortcut registry.
-- Persistent storage.
-- Window policies.
-
-To discover the configured test command:
-
-```bash
-npm run
-```
-
-Run the test script defined in `package.json`.
+Please do not commit API keys, passwords, tokens, or private configuration files.
 
 ## 🗺️ Roadmap
 
-The following is a development roadmap, not a claim that these features are already implemented.
-
-- [x] Initial Electron application architecture
-- [x] React user interface
-- [x] AI provider and routing modules
-- [x] Screen capture modules
-- [x] OCR service
-- [x] Persistent storage module
-- [x] Keyboard shortcut registry
-- [x] Initial automated test suite
-- [x] Initial GitHub source release (v1.0.0)
-- [ ] Publish documented installation packages
-- [ ] Add application screenshots and demo
-- [ ] Expand automated test coverage
-- [ ] Improve documentation
-- [ ] Establish automated CI/CD workflows
-
-Have an idea? Open a [GitHub Issue](https://github.com/Anish-chandra/SolvedAI/issues).
+- [x] Initial public repository
+- [x] Version 1.0.0 source release
+- [ ] Improve documentation and screenshots
+- [ ] Expand AI capabilities
+- [ ] Improve user experience
+- [ ] Add more productivity workflows
+- [ ] Expand automated testing
 
 ## 🤝 Contributing
 
-Contributions, suggestions and bug reports are welcome.
+Contributions, ideas, and feedback are welcome!
 
 1. Fork the repository.
 2. Create a feature branch.
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
 3. Make your changes.
 4. Test your changes.
-5. Commit your work.
-
-```bash
-git commit -m "feat: describe your feature"
-```
-
-6. Push your branch.
-
-```bash
-git push origin feature/your-feature-name
-```
-
-7. Open a Pull Request.
-
-Please keep contributions focused, documented and tested.
+5. Submit a pull request.
 
 ## 🔐 Security
 
-Security is important.
+Please do not publish API keys, access tokens, passwords, or other sensitive information.
 
-- Never commit API keys or private tokens.
-- Keep local environment files out of Git.
-- Do not upload personal session data.
-- Report security vulnerabilities privately rather than publishing sensitive exploit details in public issues.
+If you discover a security vulnerability, report it privately to the repository owner rather than publishing exploit details.
 
 ## 📄 License
 
-This project is distributed under the MIT License.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-See the [LICENSE](LICENSE) file for details.
+## 👨‍💻 Author
 
-## 📬 Contact
-
-**Project:** solved.ai
-
-**Developer:** Anish Chandra
+**Anish Chandra**
 
 - GitHub: [@Anish-chandra](https://github.com/Anish-chandra)
-- Repository: [SolvedAI](https://github.com/Anish-chandra/SolvedAI)
+- Project: [solved.ai](https://github.com/Anish-chandra/solved.ai)
 
 ---
 
 <p align="center">
-  <b>Built with ❤️ and a vision for better AI-powered desktop workflows.</b>
-  <br>
-  <a href="https://github.com/Anish-chandra/SolvedAI">Explore solved.ai on GitHub</a>
+  <strong>solved.ai — Make problem-solving simpler.</strong>
+  <br/>
+  If you find this project useful, consider giving it a ⭐ on GitHub!
 </p>
