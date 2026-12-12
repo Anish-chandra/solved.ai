@@ -1,0 +1,64 @@
+{
+  "appId": "ai.solved.desktop",
+  "productName": "solved.ai",
+  "asar": true,
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json",
+    "!**/.git/**",
+    "!**/.gitignore",
+    "!**/*.test.cjs",
+    "!**/fixtures/**",
+    "!**/test/**",
+    "!**/tests/**",
+    "!**/*.tmp",
+    "!data/**",
+    "!**/data/**",
+    "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+    "!node_modules/@tesseract.js-data/eng/4.0.0_best_int/**",
+    "!release/**",
+    "!node_modules/.cache/**"
+  ],
+  "extraResources": [
+    {
+      "from": "node_modules/@tesseract.js-data/eng/4.0.0",
+      "to": "tesseract/eng",
+      "filter": [
+        "eng.traineddata.gz"
+      ]
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true
+  },
+  "mac": {
+    "category": "public.app-category.education",
+    "target": [
+      "dmg",
+      "zip"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select a region</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+      body { cursor: crosshair; color: #fff; background: #101015; font: 13px 'Segoe UI', sans-serif; user-select: none; }
+      #snapshot, #shade, #selection { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #snapshot { object-fit: fill; }
+      #shade { background: rgba(8, 8, 14, .43); }
+      #selection { right: auto; bottom: auto; display: none; border: 1px solid #fff; background: rgba(237, 158, 128, .12); box-shadow: 0 0 0 9999px rgba(8, 8, 14, .19); }
+      #selection.visible { display: block; }
+      #toolbar { position: absolute; z-index: 3; top: 20px; left: 50%; display: flex; align-items: center; gap: 12px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; background: rgba(20,20,27,.91); box-shadow: 0 7px 30px rgba(0,0,0,.25); transform: translateX(-50%); pointer-events: none; white-space: nowrap; }
+      #toolbar strong { color: #f0ad92; font-size: 11px; font-weight: 600; }
+      #toolbar span { color: #c9c6d0; font-size: 10px; }
+      kbd { padding: 3px 6px; border: 1px solid #484650; border-radius: 4px; color: #d7d4dc; font: 10px 'Segoe UI', sans-serif; }
+      #dimensions { position: absolute; z-index: 4; display: none; padding: 4px 6px; border-radius: 4px; color: #1b1719; background: #f1b298; font: 10px Consolas, monospace; pointer-events: none; }
+      #message { position: absolute; z-index: 4; top: 62px; left: 50%; display: none; padding: 7px 10px; border: 1px solid #784344; border-radius: 6px; color: #ffd3ca; background: rgba(47,25,30,.96); font-size: 11px; transform: translateX(-50%); }
+      #message.visible { display: block; }
+    </style>
+  </head>
+  <body>
+    <img id="snapshot" alt="" />
+    <div id="shade"></div>
+    <div id="selection"></div>
+    <div id="toolbar"><strong>SELECT A REGION</strong><span>Drag to capture</span><kbd>Esc</kbd><span>to cancel</span></div>
+    <div id="dimensions"></div>
+    <div id="message" role="status"></div>
+    <script src="./capture-renderer.js"></script>
+  </body>
+</html>
